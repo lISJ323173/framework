@@ -22,6 +22,32 @@ P 轴从水平位置起可上抬约 84°，闭环控制正在开发。
 - [验收记录](docs/acceptance.md)：目标板/构建矩阵、实测证据、提交追溯和剩余待验证边界。
 - [取舍与踩坑记录](docs/notes.md)：为什么这样拆分、参数取舍、真实调试过程中遇到的坑。
 
+## 子仓库
+
+本仓库通过 git submodule 关联三个独立项目，位于 `projects/` 下，
+各自保留完整提交历史，可单独 clone 使用：
+
+| 子仓库 | 内容 |
+|---|---|
+| [yaw-pitch-gimbal](https://github.com/lISJ323173/yaw-pitch-gimbal) | 二轴自稳云台（F103 + FreeRTOS + 蓝牙遥测 + 双轴目标控制） |
+| [EmbeddedAI](https://github.com/lISJ323173/EmbeddedAI) | 基于 MPU6050 的人体运动状态识别（F407 + 定点推理 + 演示视频） |
+| [webots-](https://github.com/lISJ323173/webots-) | Webots 仿真侧相关工作 |
+
+克隆本仓库时一并拉取子仓库内容：
+
+```bash
+git clone --recurse-submodules https://github.com/lISJ323173/framework.git
+```
+
+已经 clone 过的话补拉：
+
+```bash
+git submodule update --init --recursive
+```
+
+子仓库更新后，本仓库记录的只是它们各自的一个提交号；
+需要在子目录里 `git pull` 之后，回到根目录提交一次指针变更。
+
 ## 目录结构
 
 | 目录 | 职责 |

@@ -1,0 +1,9 @@
+[submodule "projects/yaw-pitch-gimbal"]
+	path = projects/yaw-pitch-gimbal
+	url = https://github.com/lISJ323173/yaw-pitch-gimbal.git
+[submodule "projects/EmbeddedAI"]
+	path = projects/EmbeddedAI
+	url = https://github.com/lISJ323173/EmbeddedAI.git
+[submodule "projects/webots-"]
+	path = projects/webots-
+	url = https://github.com/lISJ323173/webots-.git
