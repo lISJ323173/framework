@@ -10,6 +10,23 @@
 | [demo-crc-guard.mp4](media/demo-crc-guard.mp4) | 异常处理：CRC 校验错误、位置越界、接收超时三种情况的实测表现 | 1:23 | 4.0 MB |
 | [demo-f103-port.mp4](media/demo-f103-port.mp4) | F103 移植：`port/stm32f1` 参考工程上电与运行 | 0:15 | 0.6 MB |
 
+## 在线观看
+
+GitHub 的文件页（`blob` 链接）对 mp4 **不一定内嵌播放器**，可能只提供右上角的
+**Download** 按钮。两种可行的观看方式：
+
+1. **下载后本地播放**：点开下表链接 → 页面右上角 Download → 用任意播放器打开；
+2. **启用 GitHub Pages 后直接在线播放**（推荐，一次配置长期有效）：
+   - 仓库 `Settings → Pages → Build and deployment`；
+   - Source 选 `Deploy from a branch`，Branch 选 `main`、目录选 `/ (root)`，保存；
+   - 约 1 分钟后访问 <https://lISJ323173.github.io/framework/docs/media/>，
+     四段视频带播放器，可直接在浏览器里看；
+   - 也可以单点某个文件，例如
+     <https://lISJ323173.github.io/framework/docs/media/demo-control.mp4>。
+
+> 若 Pages 已启用，上面的 `index.html` 会自动成为视频列表页；
+> 未启用时该文件在 GitHub 上只显示源码，不影响仓库使用。
+
 ## 说明
 
 - 视频为**桌面演示**：模块与舵机放在桌面上，经杜邦线连接开发板，不是佩戴或整机测试；

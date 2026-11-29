@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>framework 演示视频</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 auto; max-width: 960px; padding: 24px; line-height: 1.6; }
+  h1 { font-size: 1.6rem; margin-bottom: 0.2rem; }
+  p.lead { color: #666; margin-top: 0; }
+  section { margin: 2rem 0; }
+  h2 { font-size: 1.15rem; margin-bottom: 0.3rem; }
+  video { width: 100%; height: auto; border-radius: 8px; background: #000; }
+  .meta { color: #666; font-size: 0.9rem; }
+  a { color: #0366d6; }
+</style>
+</head>
+<body>
+  <h1>framework 演示视频</h1>
+  <p class="lead">硬件展示 · 控制 · CRC/越界/超时处理 · F103 移植</p>
+
+  <section>
+    <h2>1. 硬件展示</h2>
+    <p class="meta">F103 板、MPU6050、SG90 舵机与接线 · 2:19</p>
+    <video controls preload="metadata" src="demo-hardware.mp4"></video>
+  </section>
+
+  <section>
+    <h2>2. 控制</h2>
+    <p class="meta">串口发送 <code>S&lt;位置&gt;*&lt;CRC&gt;</code>，舵机随位置指令转动 · 1:32</p>
+    <video controls preload="metadata" src="demo-control.mp4"></video>
+  </section>
+
+  <section>
+    <h2>3. CRC、越界与超时处理</h2>
+    <p class="meta">校验错误、位置越界、接收超时三种情况的实测表现 · 1:23</p>
+    <video controls preload="metadata" src="demo-crc-guard.mp4"></video>
+  </section>
+
+  <section>
+    <h2>4. F103 移植</h2>
+    <p class="meta">port/stm32f1 参考工程上电与运行 · 0:15</p>
+    <video controls preload="metadata" src="demo-f103-port.mp4"></video>
+  </section>
+
+  <p class="meta">返回 <a href="../../README.md">README</a> · <a href="../framework-demo-video.md">视频说明</a></p>
+</body>
+</html>

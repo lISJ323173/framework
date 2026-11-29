@@ -1,3 +1,5 @@
+> **本文档属于子项目 `yaw-pitch-gimbal`**（代码在 `projects/yaw-pitch-gimbal`，独立仓库 <https://github.com/lISJ323173/yaw-pitch-gimbal>）。framework 主仓库只保留镜像；框架本身的说明见 [README](../README.md)。
+
 # 二轴云台功能验收
 
 日期：2026-11-26
