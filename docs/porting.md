@@ -1,4 +1,4 @@
-# Porting and Build Guide
+﻿# Porting and Build Guide
 
 The current F103 gimbal build entry and hardware connections are documented in [gimbal.md](gimbal.md).
 
@@ -103,7 +103,9 @@ to C and C++.
   `f103_servo_demo.cpp`, yet never called.
 - USART2: `PA2` TX / `PA3` RX, **9600** 8N1. This is the port the telemetry task
   (`GimbalTelemetryTask`) transmits on; a 115200 terminal shows garbage on it.
-- TIM3_CH1: `PA6`, `PSC=63`, `ARR=19999`, initial `CCR1=1500`.
+- TIM3_CH1/CH2: `PA6` / `PA7`, `PSC=63`, `ARR=19999`, initial `CCR1=CCR2=1500`.
+  Both channels are started in `StartDefaultTask` right after `gimbal_pitch_init()`,
+  so the pins carry a 50 Hz pulse even when no command or control tick has run yet.
 - SWD: `PA13` SWDIO, `PA14` SWCLK, 3.3 V and GND.
 
 ### J-Link and Serial Wiring
@@ -210,6 +212,7 @@ The machine now has **V7.94k** installed side by side in
   check `TIM3->CCR1` and the 5 V servo supply.
 - **Health task resets after a fault test**: restore `inject_output_miss=false`
   and rebuild; the injected build intentionally stops refreshing the IWDG.
+
 
 
 

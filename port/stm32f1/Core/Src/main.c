@@ -830,6 +830,12 @@ void StartDefaultTask(void *argument)
         Error_Handler();
     }
 
+    /* Drive both servo outputs from here so PA6/PA7 carry a 50 Hz pulse even when
+       the control tasks are starved or no command has arrived yet. The gimbal code
+       calls HAL_TIM_PWM_Start() again later; starting twice is harmless. */
+    (void)HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);
+    (void)HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+
     const osThreadAttr_t servo_test_attributes = {
         .name = "servo_test",
         .stack_size = 1024U,
