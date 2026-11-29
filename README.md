@@ -22,6 +22,7 @@ P 轴从水平位置起可上抬约 84°，闭环控制正在开发。
 - [验收记录](docs/acceptance.md)：目标板/构建矩阵、实测证据、提交追溯和剩余待验证边界。
 - [取舍与踩坑记录](docs/notes.md)：为什么这样拆分、参数取舍、真实调试过程中遇到的坑。
 - [AI Agent 协作记录](docs/agent/README.md)：四份 Agent 会话导出，以及未能附上的记录说明。
+- [演示视频](docs/framework-demo-video.md)：硬件展示、控制、CRC/越界/超时处理、F103 移植四段录屏。
 
 ## 子仓库
 
