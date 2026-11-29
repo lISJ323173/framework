@@ -296,9 +296,12 @@ if (port::uart_router::register_uart(&huart1, &uart1_port)
   device::Mpu6050 imu(i2c1, 0x68U);
   imu_probe_result = imu.probe(imu_probe_id, 100U);
 
-  // 当前模块的设备层验收：读到已知的身份不匹配值。
-  if (imu_probe_result != bsp::Error::Unsupported ||
-      imu_probe_id != 0x74U) {
+  // 设备层验收：标准 MPU6050（WHO_AM_I=0x68）直接放行；
+  // 兼容部分模块返回 0x74 的情形，其余取值才视为异常。
+  const bool known_identity =
+      imu_probe_result == bsp::Error::Ok ||
+      (imu_probe_result == bsp::Error::Unsupported && imu_probe_id == 0x74U);
+  if (!known_identity) {
       Error_Handler();
   }
 
