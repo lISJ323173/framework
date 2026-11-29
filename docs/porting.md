@@ -1,4 +1,4 @@
-# Porting and Build Guide
+﻿# Porting and Build Guide
 
 The current F103 gimbal build entry and hardware connections are documented in [gimbal.md](gimbal.md).
 
@@ -177,6 +177,20 @@ assertions enabled.
 | Phone link | USB-TTL to SG90 | HC-05 wireless/disconnect behavior |
 | Logging | `port::UartLog` startup INFO/WARN lines verified | Runtime/concurrent logging; USART1 arbitration after scheduler start |
 
+### Flashing: use the HEX file, not the ELF
+
+The J-Link DLL installed on the development machine (V7.58) rejects ELF files with
+File is of unknown / supported format, including SEGGER's own sample ELFs, so
+Ozone fails with Not all data bytes were successfully downloaded.
+Intel HEX loads normally at 1 MHz.
+
+- Flash with 	ools/flash.ps1 -Configuration Release (builds the HEX, erases, programs, resets).
+- In Ozone, set the connection mode to **attach to running application** instead of
+  download-and-debug; symbols still come from the ELF, so variables and breakpoints work.
+- Upgrading the J-Link software to a recent release restores direct ELF download.
+
+The IWDG is frozen while the core is halted (DBGMCU->APB1FZ / DBG_IWDG_STOP),
+so programming and single-stepping no longer trip the watchdog reset.
 ## Troubleshooting
 
 - **J-Link reports the wrong core**: ensure the probe is on the intended board
@@ -187,3 +201,4 @@ assertions enabled.
   check `TIM3->CCR1` and the 5 V servo supply.
 - **Health task resets after a fault test**: restore `inject_output_miss=false`
   and rebuild; the injected build intentionally stops refreshing the IWDG.
+
