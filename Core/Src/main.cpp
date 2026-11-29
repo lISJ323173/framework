@@ -152,6 +152,10 @@ static volatile std::uint32_t servo_health_missing = 0U;
 
 static void servo_health_task(void*)
 {
+    // 调试器把内核停住时冻结看门狗计数：功能不变（运行时照常计数），
+    // 但下载/单步时不会因为 CPU 被 halt 而让 IWDG 到期复位、打断 Flash 写入。
+    __HAL_DBGMCU_FREEZE_IWDG();
+
     hiwdg.Instance = IWDG;
     hiwdg.Init.Prescaler = IWDG_PRESCALER_64;
     hiwdg.Init.Reload = 1499U;
