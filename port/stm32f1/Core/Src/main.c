@@ -730,6 +730,35 @@ static void GimbalTelemetryTask(void *argument)
 void StartDefaultTask(void *argument)
 {
     (void)argument;
+
+    /* Re-assert the AF pin modes for USART2 (PA2/PA3) and TIM3 (PA6/PA7).
+       On this board the MSP configuration was observed to be undone by the time
+       the scheduler starts, which left the pins as plain inputs: the UART and the
+       PWM ran internally but never reached the connector. */
+    {
+        GPIO_InitTypeDef pins = {0};
+        __HAL_RCC_GPIOA_CLK_ENABLE();
+        pins.Pin = GPIO_PIN_2 | GPIO_PIN_6 | GPIO_PIN_7;
+        pins.Mode = GPIO_MODE_AF_PP;
+        pins.Speed = GPIO_SPEED_FREQ_HIGH;
+        HAL_GPIO_Init(GPIOA, &pins);
+        pins.Pin = GPIO_PIN_3;
+        pins.Mode = GPIO_MODE_INPUT;
+        pins.Pull = GPIO_PULLUP;
+        HAL_GPIO_Init(GPIOA, &pins);
+    }
+
+#if defined(F103_REFERENCE_DEMO)
+    /* Framework port validation: exercises bsp::IUart, port::Stm32PwmCh1,
+       device::Sg90 and device::CheckedServoCommandParser on the F103 port with
+       no IMU and no gimbal control loop. Commands arrive on USART2 (PA2/PA3,
+       9600) which is the wired console on this board. */
+    run_f103_servo_demo(&huart2, &htim3);
+    for (;;) {
+        osDelay(1000U);
+    }
+#endif
+
     const uint16_t address = 0x68U << 1;
     uint8_t id = 0xFFU;
     uint8_t power = 0xFFU;

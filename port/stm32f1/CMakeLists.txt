@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.22)
+﻿cmake_minimum_required(VERSION 3.22)
 
 #
 # This file is generated only once,
@@ -87,3 +87,9 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
 
     # Add user defined libraries
 )
+
+option(F103_REFERENCE_DEMO "Build the minimal framework port demo (UART + PWM + servo, no IMU)" OFF)
+if(F103_REFERENCE_DEMO)
+    target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE F103_REFERENCE_DEMO=1)
+endif()
+
