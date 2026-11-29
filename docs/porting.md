@@ -1,4 +1,4 @@
-﻿# Porting and Build Guide
+# Porting and Build Guide
 
 The current F103 gimbal build entry and hardware connections are documented in [gimbal.md](gimbal.md).
 
@@ -98,7 +98,11 @@ to C and C++.
 
 - HSI /2 x16: 64 MHz SYSCLK, AHB /1, APB1 /2 (32 MHz), APB2 /1 (64 MHz).
 - APB1 timer clock 64 MHz; TIM3 `PSC=63` gives 1 us per count.
-- USART1: `PA9` TX / `PA10` RX, 115200 8N1.
+- USART1: `PA9` TX / `PA10` RX, 115200 8N1. Initialized, but nothing writes to it:
+  the reference servo demo that used it is declared in `main.c` and defined in
+  `f103_servo_demo.cpp`, yet never called.
+- USART2: `PA2` TX / `PA3` RX, **9600** 8N1. This is the port the telemetry task
+  (`GimbalTelemetryTask`) transmits on; a 115200 terminal shows garbage on it.
 - TIM3_CH1: `PA6`, `PSC=63`, `ARR=19999`, initial `CCR1=1500`.
 - SWD: `PA13` SWDIO, `PA14` SWCLK, 3.3 V and GND.
 
@@ -116,17 +120,17 @@ unconnected. A typical 20-pin mapping is:
 | 9 SWCLK | PA14 |
 | 15 nRESET | NRST (optional) |
 
-USB-TTL:
+USB-TTL (telemetry, 9600 8N1):
 
 ```text
-TTL TXD -> PA10
-TTL RXD -> PA9
+TTL TXD -> PA3   (USART2_RX)
+TTL RXD -> PA2   (USART2_TX)
 TTL GND -> GND
 ```
 
-Open the serial port **before** pressing RESET: the banner is sent once at boot.
-If the port is opened afterwards, the banner will be missed even though the
-firmware is working.
+Open the serial port **before** pressing RESET. The telemetry task starts once the
+RTOS is up; if the firmware halts in `Error_Handler` first (for example because the
+MPU is missing on I2C), nothing is transmitted at all.
 
 ### What the F103 Port Reuses
 
