@@ -189,10 +189,12 @@ The machine now has **V7.94k** installed side by side in
 
 - `tools/flash.ps1 -Configuration Release` picks the newest J-Link installation
   automatically and flashes `build/<config>/framework.elf`.
-- Ozone 3.2.8 loads its own `JLink_x64.dll` (V7.80d) from the Ozone folder, so its
-  download button can still fail. Either point Ozone at the 7.94 DLL, upgrade Ozone,
-  or flash with the script and debug with connection mode
-  **attach to running application** (symbols still come from the ELF).
+- Ozone 3.2.8 loads its own `JLink_x64.dll` (was V7.80d). On this machine it has been
+  replaced with the 7.94k build; the original is kept as
+  `Ozone\JLink_x64.dll.v780d.bak` for rollback. Restore it if Ozone misbehaves.
+- If a future Ozone install brings back an old DLL, either swap it again or flash with
+  the script and debug with connection mode **attach to running application**
+  (symbols still come from the ELF).
 
 ## Troubleshooting
 
@@ -204,6 +206,7 @@ The machine now has **V7.94k** installed side by side in
   check `TIM3->CCR1` and the 5 V servo supply.
 - **Health task resets after a fault test**: restore `inject_output_miss=false`
   and rebuild; the injected build intentionally stops refreshing the IWDG.
+
 
 
 
