@@ -90,7 +90,7 @@ git submodule update --init --recursive
 - [移植与构建指南](docs/porting.md)：F407/F103 构建命令、ELF 路径、J-Link 目标、接线与验证范围。
 - [验收记录](docs/acceptance.md)：目标板/构建矩阵、实测证据、提交追溯、剩余待验证边界。
 - [取舍与踩坑记录](docs/notes.md)：为什么这样拆分、参数取舍、真实调试中遇到的问题。
-- [演示视频](docs/framework-demo-video.md)：硬件、控制、CRC/越界/超时、F103 移植四段录屏。
+- [演示视频](docs/framework-demo-video.md)：硬件、控制、CRC/越界/超时、F103 移植四段录屏（[在线播放](https://lisj323173.github.io/framework/docs/media/)）。
 - [AI Agent 协作记录](docs/agent/README.md)：四份 Agent 会话导出与未附记录的说明。
 
 ### 子项目文档（二轴自稳云台）
