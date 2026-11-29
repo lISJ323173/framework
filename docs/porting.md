@@ -177,20 +177,23 @@ assertions enabled.
 | Phone link | USB-TTL to SG90 | HC-05 wireless/disconnect behavior |
 | Logging | `port::UartLog` startup INFO/WARN lines verified | Runtime/concurrent logging; USART1 arbitration after scheduler start |
 
-### Flashing: use the HEX file, not the ELF
+### Flashing and the J-Link software version
 
-The J-Link DLL installed on the development machine (V7.58) rejects ELF files with
-File is of unknown / supported format, including SEGGER's own sample ELFs, so
-Ozone fails with Not all data bytes were successfully downloaded.
-Intel HEX loads normally at 1 MHz.
+The J-Link DLL V7.58 shipped with older setups rejects ELF files with
+`File is of unknown / supported format` (SEGGER's own sample ELFs fail the same way),
+which surfaces in Ozone as `Not all data bytes were successfully downloaded`.
+Intel HEX loads fine on the same setup.
 
-- Flash with 	ools/flash.ps1 -Configuration Release (builds the HEX, erases, programs, resets).
-- In Ozone, set the connection mode to **attach to running application** instead of
-  download-and-debug; symbols still come from the ELF, so variables and breakpoints work.
-- Upgrading the J-Link software to a recent release restores direct ELF download.
+The machine now has **V7.94k** installed side by side in
+`C:\Program Files\SEGGER\JLink_V794k`; it programs ELF directly.
 
-The IWDG is frozen while the core is halted (DBGMCU->APB1FZ / DBG_IWDG_STOP),
-so programming and single-stepping no longer trip the watchdog reset.
+- `tools/flash.ps1 -Configuration Release` picks the newest J-Link installation
+  automatically and flashes `build/<config>/framework.elf`.
+- Ozone 3.2.8 loads its own `JLink_x64.dll` (V7.80d) from the Ozone folder, so its
+  download button can still fail. Either point Ozone at the 7.94 DLL, upgrade Ozone,
+  or flash with the script and debug with connection mode
+  **attach to running application** (symbols still come from the ELF).
+
 ## Troubleshooting
 
 - **J-Link reports the wrong core**: ensure the probe is on the intended board
@@ -201,4 +204,6 @@ so programming and single-stepping no longer trip the watchdog reset.
   check `TIM3->CCR1` and the 5 V servo supply.
 - **Health task resets after a fault test**: restore `inject_output_miss=false`
   and rebuild; the injected build intentionally stops refreshing the IWDG.
+
+
 
